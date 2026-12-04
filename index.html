@@ -15,16 +15,18 @@
       href="https://github.com/Couto-10/PCBuilder"
     />
     <style>
-      /* ✅ SOLUÇÃO WCAG 1.4.3: Variáveis com contraste >= 4.5:1 no claro e no Modo Escuro */
+      /* ✅ SOLUÇÃO WCAG 1.4.3: Variáveis com contraste >= 4.5:1 no tema Céu Azul e no Modo Escuro */
       :root {
-        --azul: #005fcc;
-        --azul-esc: #004494;
-        --azul-claro: #f0f7ff;
-        --bg: #f8fafc;
-        --card: #ffffff;
-        --txt: #1e293b;
-        --suave: #475569;
-        --borda: #cbd5e1;
+        --azul: #026aa7;
+        --azul-esc: #074770;
+        --azul-claro: #e0f2fe;
+        --ceu-topo: #38bdf8;
+        --ceu-meio: #7dd3fc;
+        --ceu-base: #e0f2fe;
+        --card: rgba(255, 255, 255, 0.94);
+        --txt: #0f2942;
+        --suave: #335c81;
+        --borda: #bae6fd;
         --ok: #047857;
         --erro: #b91c1c;
       }
@@ -42,7 +44,10 @@
         html {
           scroll-behavior: auto;
         }
-        * {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
           transition: none !important;
         }
       }
@@ -52,11 +57,117 @@
           -apple-system,
           "Segoe UI",
           sans-serif;
-        background: var(--bg);
+        background: linear-gradient(
+          180deg,
+          var(--ceu-topo) 0%,
+          var(--ceu-meio) 45%,
+          var(--ceu-base) 100%
+        );
+        background-attachment: fixed;
         color: var(--txt);
         line-height: 1.6;
         padding: 16px;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
       }
+
+      /* ☁️ Camada decorativa de nuvens no céu (aria-hidden no HTML) */
+      .sky-clouds {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        overflow: hidden;
+      }
+      .cloud {
+        position: absolute;
+        background: #ffffff;
+        border-radius: 100px;
+        opacity: 0.85;
+        filter: drop-shadow(0 8px 16px rgba(7, 71, 112, 0.08));
+        animation: flutuar linear infinite;
+      }
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        background: inherit;
+        border-radius: 50%;
+      }
+      .cloud-1 {
+        width: 220px;
+        height: 68px;
+        top: 8%;
+        left: -240px;
+        animation-duration: 55s;
+      }
+      .cloud-1::before {
+        width: 100px;
+        height: 100px;
+        top: -48px;
+        left: 32px;
+      }
+      .cloud-1::after {
+        width: 75px;
+        height: 75px;
+        top: -32px;
+        right: 32px;
+      }
+
+      .cloud-2 {
+        width: 160px;
+        height: 50px;
+        top: 28%;
+        left: -180px;
+        opacity: 0.65;
+        animation-duration: 75s;
+        animation-delay: -20s;
+      }
+      .cloud-2::before {
+        width: 72px;
+        height: 72px;
+        top: -34px;
+        left: 24px;
+      }
+      .cloud-2::after {
+        width: 56px;
+        height: 56px;
+        top: -22px;
+        right: 22px;
+      }
+
+      .cloud-3 {
+        width: 260px;
+        height: 80px;
+        top: 62%;
+        left: -280px;
+        opacity: 0.75;
+        animation-duration: 68s;
+        animation-delay: -38s;
+      }
+      .cloud-3::before {
+        width: 120px;
+        height: 120px;
+        top: -58px;
+        left: 40px;
+      }
+      .cloud-3::after {
+        width: 90px;
+        height: 90px;
+        top: -40px;
+        right: 38px;
+      }
+
+      @keyframes flutuar {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(calc(100vw + 340px));
+        }
+      }
+
       /* ✅ SOLUÇÃO WCAG 2.4.7: Contorno de foco nítido em toda navegação por teclado */
       a:focus-visible,
       button:focus-visible,
@@ -83,10 +194,10 @@
         position: absolute;
         top: -60px;
         left: 12px;
-        background: var(--azul);
+        background: var(--azul-esc);
         color: #fff;
         padding: 10px 16px;
-        border-radius: 8px;
+        border-radius: 999px;
         font-weight: 700;
         text-decoration: none;
         z-index: 9999;
@@ -109,15 +220,16 @@
         background: var(--card);
         color: var(--azul-esc);
         border: 1px solid var(--azul);
-        padding: 5px 10px;
-        border-radius: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
         font-weight: 700;
         font-size: 0.8rem;
         cursor: pointer;
+        box-shadow: 0 2px 6px rgba(7, 71, 112, 0.1);
       }
       .a11y-bar button:hover,
       .a11y-bar button[aria-pressed="true"] {
-        background: var(--azul);
+        background: var(--azul-esc);
         color: #fff;
       }
 
@@ -126,9 +238,11 @@
         max-width: 780px;
         margin: 0 auto;
         background: var(--card);
-        padding: 24px;
-        border-radius: 10px;
-        border: 1px solid var(--borda);
+        backdrop-filter: blur(8px);
+        padding: 28px;
+        border-radius: 20px;
+        border: 2px solid #ffffff;
+        box-shadow: 0 14px 35px rgba(7, 71, 112, 0.14);
       }
       header {
         display: flex;
@@ -137,18 +251,28 @@
         flex-wrap: wrap;
         gap: 10px;
         margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--borda);
+      }
+      .logo-brand {
+        font-size: 1.2rem;
+        color: var(--azul-esc);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
       }
       nav ul {
         display: flex;
         list-style: none;
-        gap: 12px;
+        gap: 8px;
       }
       nav a {
         color: var(--azul-esc);
         font-weight: 700;
         text-decoration: none;
-        padding: 4px 8px;
-        border-radius: 4px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        transition: background 0.2s;
       }
       nav a:hover {
         background: var(--azul-claro);
@@ -171,7 +295,7 @@
       .img-info {
         width: 100%;
         height: auto;
-        border-radius: 8px;
+        border-radius: 14px;
         border: 1px solid var(--borda);
         margin: 10px 0;
       }
@@ -188,9 +312,10 @@
         width: 100%;
         height: 0;
         padding-top: 56.25%;
-        border-radius: 8px;
+        border-radius: 14px;
         overflow: hidden;
-        background: #0f172a;
+        background: #074770;
+        border: 2px solid var(--borda);
         margin: 12px 0;
       }
       .video-wrap iframe {
@@ -210,17 +335,20 @@
         background: var(--azul-claro);
         color: var(--azul-esc);
         border: 1px solid var(--azul);
-        padding: 6px 12px;
-        border-radius: 6px;
+        padding: 7px 14px;
+        border-radius: 999px;
         font-weight: 700;
         font-size: 0.82rem;
         cursor: pointer;
       }
+      .btn-sec:hover {
+        background: #bae6fd;
+      }
       .box-apoio {
-        background: var(--azul-claro);
+        background: #f0f9ff;
         border-left: 4px solid var(--azul);
-        padding: 12px;
-        border-radius: 6px;
+        padding: 12px 14px;
+        border-radius: 10px;
         font-size: 0.88rem;
         margin-bottom: 14px;
         display: none;
@@ -231,10 +359,11 @@
 
       /* Formulário acessível + localStorage */
       .form-box {
-        background: var(--azul-claro);
-        padding: 18px;
-        border-radius: 8px;
-        border-left: 4px solid var(--azul);
+        background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid var(--borda);
+        border-left: 5px solid var(--azul);
         margin: 18px 0;
       }
       .campo {
@@ -249,12 +378,12 @@
       .campo input,
       .campo select {
         width: 100%;
-        padding: 10px;
-        border: 1px solid #94a3b8;
-        border-radius: 6px;
+        padding: 10px 12px;
+        border: 1px solid #7dd3fc;
+        border-radius: 10px;
         font: inherit;
         background: #fff;
-        color: #1e293b;
+        color: #0f2942;
       }
       .campo input[aria-invalid="true"],
       .campo select[aria-invalid="true"] {
@@ -272,15 +401,17 @@
         display: block;
       }
       fieldset {
-        border: 1px solid #94a3b8;
-        border-radius: 6px;
-        padding: 10px 12px;
-        margin-bottom: 12px;
+        border: 1px solid #7dd3fc;
+        background: rgba(255, 255, 255, 0.65);
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
       }
       legend {
         font-weight: 700;
         font-size: 0.86rem;
         padding: 0 6px;
+        color: var(--azul-esc);
       }
       .btn-pri {
         display: inline-flex;
@@ -288,15 +419,16 @@
         justify-content: center;
         gap: 8px;
         width: 100%;
-        padding: 12px 18px;
-        background: var(--azul);
+        padding: 13px 18px;
+        background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
         color: #fff;
         border: none;
-        border-radius: 6px;
+        border-radius: 12px;
         font-weight: 700;
         font-size: 1rem;
         cursor: pointer;
         text-decoration: none;
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
       }
       .btn-pri:hover {
         background: var(--azul-esc);
@@ -305,7 +437,7 @@
         display: none;
         margin-top: 10px;
         padding: 10px;
-        border-radius: 6px;
+        border-radius: 8px;
         background: #dcfce7;
         color: #166534;
         font-weight: 700;
@@ -340,12 +472,12 @@
         right: 14px;
         max-width: 520px;
         margin: 0 auto;
-        background: var(--card);
+        background: #ffffff;
         color: var(--txt);
         border: 2px solid var(--azul);
-        border-radius: 10px;
+        border-radius: 16px;
         padding: 16px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        box-shadow: 0 10px 28px rgba(7, 71, 112, 0.24);
         z-index: 999;
       }
       .cookie-dlg.hidden {
@@ -359,40 +491,70 @@
       .cookie-btns button {
         flex: 1;
         padding: 9px;
-        border-radius: 6px;
+        border-radius: 10px;
         border: none;
         font-weight: 700;
         cursor: pointer;
       }
       .btn-rej {
-        background: #e2e8f0;
-        color: #0f172a;
+        background: #e0f2fe;
+        color: #074770;
       }
 
-      /* Modo Escuro de Alto Contraste */
+      /* Modo Escuro de Alto Contraste (Céu Noturno com Nuvens) */
       body.dark {
-        --bg: #121212;
-        --card: #1e1e1e;
-        --txt: #e8eaed;
-        --suave: #b8c0cc;
-        --borda: #3c4043;
-        --azul: #4dabf5;
-        --azul-esc: #74c0fc;
-        --azul-claro: #242b38;
+        --ceu-topo: #091326;
+        --ceu-meio: #0f2342;
+        --ceu-base: #162e52;
+        --card: rgba(18, 28, 46, 0.94);
+        --txt: #f1f5f9;
+        --suave: #cbd5e1;
+        --borda: #334155;
+        --azul: #38bdf8;
+        --azul-esc: #7dd3fc;
+        --azul-claro: #1e293b;
+      }
+      body.dark .cloud {
+        background: #1e3a5f;
+        opacity: 0.45;
+      }
+      body.dark .container {
+        border-color: #334155;
+      }
+      body.dark .form-box {
+        background: #17253b;
+      }
+      body.dark fieldset {
+        background: rgba(15, 23, 42, 0.6);
+        border-color: #334155;
+      }
+      body.dark .box-apoio {
+        background: #1e293b;
+      }
+      body.dark .cookie-dlg {
+        background: #121c2e;
       }
       body.dark .btn-pri,
       body.dark .a11y-bar button[aria-pressed="true"] {
-        color: #121212;
+        background: #38bdf8;
+        color: #091326;
       }
       body.dark .campo input,
       body.dark .campo select {
-        background: #121212;
-        color: #e8eaed;
+        background: #0f172a;
+        color: #f1f5f9;
         border-color: #475569;
       }
     </style>
   </head>
   <body>
+    <!-- ☁️ Nuvens decorativas (ocultas de leitores de tela) -->
+    <div class="sky-clouds" aria-hidden="true">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+    </div>
+
     <!-- ✅ SOLUÇÃO WCAG 2.4.1: Skip link funcional -->
     <a href="#conteudo-principal" class="skip-link"
       >Pular para o conteúdo principal</a
@@ -420,7 +582,7 @@
         aria-pressed="false"
         onclick="toggleDark(this)"
       >
-        🌙 Modo Escuro
+        🌙 Céu Noturno
       </button>
       <button
         type="button"
@@ -437,7 +599,7 @@
     <div class="container">
       <!-- ✅ SOLUÇÃO WCAG 1.3.1: Landmarks semânticos (<header>, <nav>, <main>, <footer>) -->
       <header>
-        <strong>PCBuilder</strong>
+        <strong class="logo-brand"><span aria-hidden="true">☁️</span> PCBuilder</strong>
         <nav aria-label="Navegação principal">
           <ul>
             <li><a href="#sec-video">Vídeo</a></li>
@@ -457,7 +619,7 @@
 
         <!-- ✅ SOLUÇÃO WCAG 1.1.1: Imagem decorativa usa alt="" (vazio) para não gerar ruído -->
         <img
-          src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%2018'%3E%3Cline%20x1%3D'10'%20y1%3D'9'%20x2%3D'175'%20y2%3D'9'%20stroke%3D'%230284c7'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3Ccircle%20cx%3D'200'%20cy%3D'9'%20r%3D'5'%20fill%3D'%230f766e'%2F%3E%3Cline%20x1%3D'225'%20y1%3D'9'%20x2%3D'390'%20y2%3D'9'%20stroke%3D'%230284c7'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E"
+          src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20400%2024'%3E%3Cline%20x1%3D'10'%20y1%3D'12'%20x2%3D'165'%20y2%3D'12'%20stroke%3D'%2338bdf8'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3Cpath%20d%3D'M186%2016h28a6%206%200%200%200%200-12%208%208%200%200%200-15-2%206%206%200%200%200-13%2014z'%20fill%3D'%230284c7'%2F%3E%3Cline%20x1%3D'235'%20y1%3D'12'%20x2%3D'390'%20y2%3D'12'%20stroke%3D'%2338bdf8'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E"
           alt=""
           class="img-div"
         />
@@ -466,8 +628,7 @@
           <h2 id="t-vid">1. Dados e Vídeo Educativo</h2>
           <!-- ✅ SOLUÇÃO WCAG 1.1.1: Imagem informativa com alt descrevendo os dados completos -->
           <img
-            src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20600%20220'%3E%3Crect%20width%3D'600'%20height%3D'220'%20rx%3D'14'%20fill%3D'%23e0f2fe'%2F%3E%3Ctext%20x%3D'300'%20y%3D'34'%20text-anchor%3D'middle'%20font-family%3D'Segoe%20UI%2Csans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20fill%3D'%230c4a6e'%3EGuia%20de%20Montagem%20de%20PC%3C%2Ftext%3E%3Crect%20x%3D'60'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%230284c7'%2F%3E%3Ctext%20x%3D'130'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%A7%A0%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3E1.%20Nucleo%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23e0f2fe'%3ECPU%2C%20Placa%20e%20RAM%3C%2Ftext%3E%3Crect%20x%3D'230'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%230f766e'%2F%3E%3Ctext%20x%3D'300'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%8E%AE%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3E2.%20Graficos%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23ccfbf1'%3EGPU%20e%20SSD%3C%2Ftext%3E%3Crect%20x%3D'400'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%23047857'%2F%3E%3Ctext%20x%3D'470'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%94%8C%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3E3.%20Energia%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23d1fae5'%3EFonte%20e%20Gabinete%3C%2Ftext%3E%3C%2Fsvg%3E"
-
+            src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20600%20220'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'sky'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%3Cstop%20offset%3D'0%25'%20stop-color%3D'%23bae6fd'%2F%3E%3Cstop%20offset%3D'100%25'%20stop-color%3D'%23f0f9ff'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'600'%20height%3D'220'%20rx%3D'14'%20fill%3D'url(%23sky)'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'35'%20r%3D'22'%20fill%3D'%23ffffff'%20opacity%3D'0.7'%2F%3E%3Ccircle%20cx%3D'72'%20cy%3D'38'%20r%3D'16'%20fill%3D'%23ffffff'%20opacity%3D'0.7'%2F%3E%3Ccircle%20cx%3D'535'%20cy%3D'42'%20r%3D'20'%20fill%3D'%23ffffff'%20opacity%3D'0.7'%2F%3E%3Ccircle%20cx%3D'555'%20cy%3D'45'%20r%3D'15'%20fill%3D'%23ffffff'%20opacity%3D'0.7'%2F%3E%3Ctext%20x%3D'300'%20y%3D'36'%20text-anchor%3D'middle'%20font-family%3D'Segoe%20UI%2Csans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20fill%3D'%23074770'%3EGuia%20de%20Montagem%20de%20PC%3C%2Ftext%3E%3Crect%20x%3D'60'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'12'%20fill%3D'%230284c7'%2F%3E%3Ctext%20x%3D'130'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%A7%A0%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3E1.%20Nucleo%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23e0f2fe'%3ECPU%2C%20Placa%20e%20RAM%3C%2Ftext%3E%3Crect%20x%3D'230'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'12'%20fill%3D'%230369a1'%2F%3E%3Ctext%20x%3D'300'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%8E%AE%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3E2.%20Graficos%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23e0f2fe'%3EGPU%20e%20SSD%3C%2Ftext%3E%3Crect%20x%3D'400'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'12'%20fill%3D'%23075985'%2F%3E%3Ctext%20x%3D'470'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%94%8C%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3E3.%20Energia%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23e0f2fe'%3EFonte%20e%20Gabinete%3C%2Ftext%3E%3C%2Fsvg%3E"
             class="img-info"
             alt="Infográfico de deslocamentos urbanos sustentáveis: 42% ciclovias com zero emissão, 38% transporte coletivo reduzindo congestionamento e 20% deslocamento a pé em calçadas acessíveis."
           />
@@ -650,7 +811,7 @@
       function toggleDark(btn) {
         var on = document.body.classList.toggle("dark");
         btn.setAttribute("aria-pressed", String(on));
-        anunciar(on ? "Modo escuro ativado." : "Modo escuro desativado.");
+        anunciar(on ? "Modo céu noturno ativado." : "Modo céu noturno desativado.");
       }
       function toggleApoio(id, btn) {
         var box = document.getElementById(id);
